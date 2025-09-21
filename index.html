@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <meta name="description" content="A clean, fast, and responsive home page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0b0f19; --surface:#11172a; --text:#e6e8ee; --muted:#9aa3b2; --accent:#7c5cff; --accent-2:#22c55e; --border:#223; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f8fafc; --surface:#ffffff; --text:#0b1220; --muted:#475569; --accent:#6d28d9; --accent-2:#16a34a; --border:#e2e8f0; }
+      body { background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%); }
+    }
+    * { box-sizing: border-box; }
+    html, body { height:100%; }
+    body { margin:0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(180%) blur(8px); background: color-mix(in oklab, var(--bg) 85%, transparent); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+    .logo { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; font-size: 16px; }
+    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .nav a { color: var(--muted); font-weight: 600; }
+    .nav a:hover { color: var(--text); }
+    .cta { display: inline-flex; align-items: center; gap: 8px; background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 10px; font-weight: 700; border: 1px solid var(--border); }
+    .cta:hover { transform: translateY(-1px); transition: transform 150ms ease; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .badge { display: inline-block; padding: 6px 10px; border: 1px solid var(--border); color: var(--muted); border-radius: 999px; font-weight: 600; background: color-mix(in srgb, var(--surface) 90%, transparent); }
+    .headline { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 16px 0 12px; font-weight: 800; letter-spacing: -0.02em; }
+    .subhead { color: var(--muted); font-size: clamp(16px, 2.2vw, 20px); margin: 0 auto 22px; max-width: 760px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); font-weight: 700; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); color: #fff; border: none; }
+    .btn.secondary { background: var(--surface); color: var(--text); }
+    .btn:hover { opacity: 0.96; transform: translateY(-1px); transition: transform 150ms ease, opacity 150ms ease; }
+
+    /* Features */
+    .section { padding: 48px 0; }
+    .section h2 { font-size: clamp(22px, 4vw, 32px); margin: 0 0 8px; }
+    .section p.lead { color: var(--muted); margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 4; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .icon { width: 36px; height: 36px; border-radius: 10px; display: inline-grid; place-items: center; background: color-mix(in oklab, var(--accent) 70%, black 0%); color: white; margin-bottom: 10px; }
+    .card h3 { margin: 8px 0; font-size: 18px; }
+    .card p { color: var(--muted); margin: 0; }
+    @media (max-width: 900px) { .card { grid-column: span 6; } }
+    @media (max-width: 640px) { .card { grid-column: span 12; } }
+
+    /* Footer */
+    footer { padding: 32px 0 56px; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 22px; margin-top: 24px; }
+    .small { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="logo">H</span>
+        <span>Home</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="badge">Welcome</span>
+      <h1 class="headline">Build a beautiful, fast home page in minutes</h1>
+      <p class="subhead">This starter is responsive, accessible, and ready for your content. Customize colors, text, and layout to match your brand.</p>
+      <div class="hero-actions">
+        <a href="#features" class="btn primary">Explore Features</a>
+        <a href="#contact" class="btn secondary">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <h2>Features</h2>
+      <p class="lead">Everything you need to launch with confidence.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">⚡</div>
+          <h3>Fast</h3>
+          <p>Lightweight styles, no frameworks required. Loads quickly on any device.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧭</div>
+          <h3>Accessible</h3>
+          <p>Semantic markup and sensible contrast for a more inclusive experience.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎨</div>
+          <h3>Customizable</h3>
+          <p>Easy to tweak colors, spacing, and content with CSS variables.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>About</h2>
+      <p class="lead">This is a minimal home page template crafted for clarity and polish.</p>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact</h2>
+      <p class="lead">Questions or feedback? Email <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand small">
+        <span class="logo" aria-hidden="true">H</span>
+        <span>Home</span>
+      </div>
+      <div class="small">© <span id="year"></span> Your Company</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
